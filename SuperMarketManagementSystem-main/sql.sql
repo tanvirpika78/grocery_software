@@ -1,0 +1,34 @@
+DROP DATABASE supermarket;
+CREATE DATABASE supermarket;
+USE supermarket;
+
+
+CREATE TABLE users (
+u_id INT AUTO_INCREMENT, 
+u_name VARCHAR (100) NOT NULL,
+pass VARCHAR (50) NOT NULL, 
+gender VARCHAR (50) NOT NULL,
+u_type VARCHAR(50) NOT NULL,
+PRIMARY KEY(u_id)
+);
+
+CREATE TABLE products (
+p_id INT AUTO_INCREMENT, 
+p_name VARCHAR (255) NOT NULL,
+quantity INT NOT NULL, 
+category VARCHAR (50) NOT NULL,
+price NUMERIC(12,2) NOT NULL,
+PRIMARY KEY(p_id)
+);
+
+CREATE TABLE sell_history (
+sell_id INT AUTO_INCREMENT, 
+p_id INT NOT NULL,
+s_id INT NOT NULL, 
+sell_date DATETIME NOT NULL,
+PRIMARY KEY(sell_id),
+FOREIGN KEY (p_id) REFERENCES products(p_id) ON UPDATE CASCADE ON DELETE CASCADE,
+FOREIGN KEY (s_id) REFERENCES users(u_id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+INSERT INTO users (u_name,pass, gender, u_type) VALUES ('Admin','123456','MALE','admin');
